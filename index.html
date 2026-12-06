@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>برنامه ساده من</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #1e293b;
+      padding: 2rem;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      width: 80%;
+      max-width: 340px;
+    }
+    #count {
+      font-size: 3.5rem;
+      font-weight: bold;
+      margin: 1rem 0;
+      color: #38bdf8;
+    }
+    button {
+      font-size: 1.1rem;
+      padding: 0.7rem 1.4rem;
+      margin: 0.3rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .inc { background: #22c55e; color: #052e16; }
+    .rst { background: #ef4444; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>شمارنده ساده</h2>
+    <div id="count">0</div>
+    <button class="inc" onclick="change(1)">+ افزایش</button>
+    <button class="rst" onclick="resetVal()">ریست</button>
+  </div>
+
+  <script>
+    let count = Number(localStorage.getItem("my_count") || 0);
+    const el = document.getElementById("count");
+    el.textContent = count;
+
+    function change(d) {
+      count += d;
+      localStorage.setItem("my_count", count);
+      el.textContent = count;
+    }
+    function resetVal() {
+      count = 0;
+      localStorage.setItem("my_count", count);
+      el.textContent = count;
+    }
+  </script>
+</body>
+</html>
